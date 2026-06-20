@@ -1,7 +1,7 @@
 // Small wrapper around the backend REST API.
-// The backend runs on http://localhost:3000 (see bus-backend).
-
-const BASE_URL = 'http://localhost:3000'
+// Locally the backend runs on http://localhost:3000 (see bus-backend). In a
+// deployed build, set VITE_API_URL (e.g. on Vercel) to the backend's public URL.
+const BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '')
 
 const TOKEN_KEY = 'bt_token'
 export const tokenStore = {
